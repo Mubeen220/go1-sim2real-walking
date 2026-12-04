@@ -2,7 +2,7 @@
 
 ![Overview: training in Isaac Lab, validation in MuJoCo, deployment on the real Go1](docs/images/overview.png)
 
-**▶ [Watch the full pipeline video: Isaac Lab → MuJoCo → real Go1](docs/results/videos/walking_sim_to_real.mp4)** · [Training diagram](#training-in-isaac-lab) · [Steps to deploy](#steps-to-deploy-on-the-real-go1) · [Graphs and all videos](docs/GALLERY.md) · [Full project report](docs/WORKFLOW_REPORT.md) · [Policy table](docs/POLICY_REFERENCE.md)
+**▶ [Watch the full pipeline video: Isaac Lab → MuJoCo → real Go1](docs/results/videos/walking_sim_to_real.mp4)** · [Training diagram](#training-in-isaac-lab) · [Steps to deploy](#steps-to-deploy-on-the-real-go1) · [Graphs and all videos](docs/GALLERY.md) · [Full project report](docs/WORKFLOW_REPORT.md) · [Policy table](docs/POLICY_REFERENCE.md) · [Backflip study](docs/BACKFLIP.md)
 
 Sim-to-real transfer of a deep-RL walking controller for the **Unitree Go1** quadruped.
 A policy is trained with PPO in **NVIDIA Isaac Lab**, gated through an independent **MuJoCo**
@@ -58,6 +58,7 @@ flowchart LR
 │   ├── WORKFLOW_REPORT.md      # full step-by-step project log, written during the internship
 │   ├── POLICY_REFERENCE.md     # A/B/C table and training-log mapping
 │   ├── GALLERY.md              # graphs, videos and photos
+│   ├── BACKFLIP.md             # backflip simulation results and demonstration
 │   ├── thesis_numerical_results.txt
 │   └── results/                # plots, trajectory CSVs, training logs, and videos for all three policies
 │       └── videos/walking_sim_to_real.mp4  # full pipeline video: Isaac Lab → MuJoCo → real Go1
@@ -95,7 +96,7 @@ Default standing pose (policy order): hips `[0.1, -0.1, 0.1, -0.1]`, thighs `[0.
 
 ## Results: three policies, one surprising winner
 
-All three were evaluated through the **identical** deployment code path in MuJoCo (`deploy_sim_test.py` / `mujoco_run.py`), so differences reflect the policies, not the evaluation code.
+The table summarizes the MuJoCo results reported during the internship. The archived [numerical output](docs/thesis_numerical_results.txt) records the deployment-path sweeps for Policies A and C. Policy B values are approximate and its sweep protocol is unconfirmed.
 
 | Commanded vx (m/s) | Policy A | Policy B | Policy C |
 |---|---|---|---|
@@ -255,6 +256,10 @@ Safety features built into the script: soft calibration gains during the ramp, �
 | Robot stops on ground contact | Usually an R2 press (emergency stop), not a fault; use the stick to command |
 | Legs move violently in the air | Joint-order mismatch; damping immediately, re-check the name-based permutations |
 
+## Backflip in simulation
+
+A separate staged-reward policy completed a full backward rotation in Isaac Lab, with a partially refined landing. The MuJoCo transfer check exposed a launch limitation at the default actuator torque cap. The manoeuvre could proceed after the simulated torque limit and control gains were adjusted. See the [experiment notes](docs/BACKFLIP.md) for results by environment.
+
 ## Limitations
 
 - Forward/backward walking transferred cleanly; turning and low-speed tracking were weaker on hardware.
@@ -262,7 +267,6 @@ Safety features built into the script: soft calibration gains during the ramp, �
 - Results come from a single robot and a limited number of hardware sessions; surface friction affects transfer and is only approximated in simulation.
 - The Go1's neural-network actuator model likely lets policies over-specialize to the training simulator — the most probable explanation for Policy C's metrics/transfer mismatch.
 - An earlier development checkpoint (a 48-dimensional observation that *did* include base linear velocity, from a different training stage) exists in the project history but is intentionally **not** included in this repository, since it contradicts the deployable-observation design this project is built around.
-- No hardware backflip; that was explored in simulation only and is not part of this repo.
 
 ## Acknowledgements
 
@@ -274,3 +278,4 @@ Safety features built into the script: soft calibration gains during the ramp, �
 ## License
 
 TODO: choose a license for your own code (check with the laboratory first). The bundled `mujoco_menagerie/unitree_go1` model retains its original BSD-3-Clause license (see its own `LICENSE` file).
+

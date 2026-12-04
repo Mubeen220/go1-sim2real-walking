@@ -77,11 +77,12 @@ GitHub plays `.mp4` files in its built-in viewer when you open the link.
 | Forward fast | [07_fwd_fast.mp4](results/videos/07_fwd_fast.mp4) |
 | Forward + turn | [08_fwd_turn.mp4](results/videos/08_fwd_turn.mp4) |
 
-## Photos
+## Backflip in simulation
 
-Real-robot photos go in [`docs/photos/`](photos/). Embed them like this:
+[Watch the Go1 backflip in simulation](results/go1_backflip_simulation.mp4).
 
-```markdown
-![Go1 during the suspended (gantry) test](photos/go1_gantry_test.jpg)
-![Go1 walking on the ground](photos/go1_ground_test.jpg)
-```
+See the [backflip experiment notes](BACKFLIP.md) for the Isaac Lab training results, five-stage figure, and MuJoCo actuator-limit checks.
+
+## Hardware setup
+
+![Unitree Go1 suspended from the gantry during walking deployment checks](results/go1_gantry_test.jpg)
