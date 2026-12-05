@@ -1,10 +1,22 @@
-# Gallery: graphs, videos and photos
+# Media and experiment gallery
 
-All files referenced here live under [`docs/results/`](results/). Images render inline once the
-binary files have been pushed (see the top-level README). The policy table is in
-[`POLICY_REFERENCE.md`](POLICY_REFERENCE.md).
+## Walking videos
 
-## Policy comparison (MuJoCo, through the deployment code path)
+| Stage | Recording |
+| --- | --- |
+| Full pipeline | [Isaac Lab training → MuJoCo validation → physical Go1 deployment](results/videos/walking_sim_to_real.mp4) |
+| Isaac Lab policy playback | [Policy C, run 2026-07-17_12-24-06](results/videos/isaaclab_2026-07-17_12-24-06.mp4) |
+| MuJoCo walking validation | [All directions, 30 seconds](results/videos/mujoco_all_directions_30s.mp4) |
+
+## Backflip in simulation
+
+[Watch the Go1 backflip in simulation](results/go1_backflip_simulation.mp4). The recording is from Isaac Gym. The [backflip study](BACKFLIP.md) includes the Isaac Lab sequence and describes the MuJoCo transfer checks.
+
+## Hardware setup
+
+![Unitree Go1 suspended from the gantry during walking deployment checks](results/go1_gantry_test.jpg)
+
+## MuJoCo walking results
 
 | | Forward tracking @ 0.8 m/s | Response by commanded direction |
 |---|---|---|
@@ -51,14 +63,10 @@ Earlier runs:
 Raw data for these plots: [`results/trajectories/`](results/trajectories/) (CSV).
 Full training stdout: [`results/training_logs/`](results/training_logs/).
 
-## Videos
+## Individual MuJoCo walking clips
 
-GitHub plays `.mp4` files in its built-in viewer when you open the link.
-
-| Video | Link |
-|---|---|
-| Isaac Lab playback, run 2026-07-17_12-24-06 (Policy C) | [isaaclab_2026-07-17_12-24-06.mp4](results/videos/isaaclab_2026-07-17_12-24-06.mp4) |
-| MuJoCo, all directions, 30 s | [mujoco_all_directions_30s.mp4](results/videos/mujoco_all_directions_30s.mp4) |
+| Command | Recording |
+| --- | --- |
 | Cruise, slow motion | [cruise_slowmo.mp4](results/videos/cruise_slowmo.mp4) |
 | Forward (slow) | [01_forward_slow.mp4](results/videos/01_forward_slow.mp4) |
 | Forward (fast) | [02_forward_fast.mp4](results/videos/02_forward_fast.mp4) |
@@ -76,12 +84,3 @@ GitHub plays `.mp4` files in its built-in viewer when you open the link.
 | Turn R | [06_turnR.mp4](results/videos/06_turnR.mp4) |
 | Forward fast | [07_fwd_fast.mp4](results/videos/07_fwd_fast.mp4) |
 | Forward + turn | [08_fwd_turn.mp4](results/videos/08_fwd_turn.mp4) |
-
-## Photos
-
-Real-robot photos go in [`docs/photos/`](photos/). Embed them like this:
-
-```markdown
-![Go1 during the suspended (gantry) test](photos/go1_gantry_test.jpg)
-![Go1 walking on the ground](photos/go1_ground_test.jpg)
-```
