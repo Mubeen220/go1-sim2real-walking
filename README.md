@@ -5,6 +5,12 @@ M2 research internship by **Muhammad Mubeen Rubbani** at IBISC, Université d’
 
 [![The physical Go1 during ground testing](docs/images/go1_hardware_cover.jpg)](docs/results/videos/walking_sim_to_real.mp4)
 
+## Walking in three stages
+
+| Isaac Lab training | MuJoCo validation | Real Go1 deployment |
+| --- | --- | --- |
+| ![Go1 walking policies training in parallel Isaac Lab environments](docs/images/walking_isaac_lab.gif) | ![Go1 walking policy evaluated in MuJoCo](docs/images/walking_mujoco.gif) | ![Physical Go1 walking in the lab](docs/images/walking_real_go1.gif) |
+
 ```mermaid
 flowchart LR
     A["Isaac Lab: Train and export"] --> B["MuJoCo: Speed sweep and six directions"]
