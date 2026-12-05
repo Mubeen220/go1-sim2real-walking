@@ -5,18 +5,21 @@ M2 research internship by **Muhammad Mubeen Rubbani** at IBISC, Université d’
 
 ## Walking in three stages
 
-| Isaac Lab training | MuJoCo validation: forward walking | Real Go1 deployment: forward walking |
+| Isaac Lab training | MuJoCo forward walking | Real Go1 forward walking |
 | --- | --- | --- |
-| ![Go1 walking policies training in parallel Isaac Lab environments](docs/images/walking_isaac_lab.gif) | ![Go1 walking forward in MuJoCo](docs/images/walking_mujoco.gif) | ![Physical Go1 walking forward in the lab](docs/images/walking_real_go1.gif) |
+| ![Parallel Go1 training][isaac-lab-loop] | ![Go1 walking forward in MuJoCo][mujoco-loop] | ![Physical Go1 walking forward][hardware-loop] |
 
 ```mermaid
 flowchart LR
-    A["Isaac Lab: Train and export"] --> B["MuJoCo: Speed sweep and six directions"]
-    B -->|Checks pass| C["Go1: Suspended joint check"]
-    C -->|Motion verified| D["Go1: Ground test"]
+  A["Isaac Lab: Train and export"] --> B["MuJoCo: Speed sweep and six directions"]
+  B -->|Checks pass| C["Go1: Suspended joint check"]
+  C -->|Motion verified| D["Go1: Ground test"]
 ```
 
-The MuJoCo evaluator and robot runner share the observation builder, joint mappings, and NumPy inference. In MuJoCo, check the forward-speed sweep and the response to forward, backward, both strafe, and both turn commands. Verify joint motion during the suspended test before ground trials. [Full validation and deployment procedure](docs/WORKFLOW_REPORT.md).
+The MuJoCo evaluator and robot runner share the observation builder, joint mappings, and NumPy inference. In MuJoCo, check the forward-speed sweep and responses in all six commanded directions.
+Verify joint motion during the suspended test before ground trials.
+
+[Full validation and deployment procedure](docs/WORKFLOW_REPORT.md).
 
 **My contribution.** I trained and compared three Go1 walking policies, built a shared NumPy inference path for MuJoCo and the robot, and took Policy A through suspended and ground tests.
 
@@ -26,13 +29,17 @@ The MuJoCo evaluator and robot runner share the observation builder, joint mappi
 
 **Policy A** walked forward and backward on hardware. **Policy C** had the strongest training metrics, then showed a low-speed dead zone and high-speed overshoot in MuJoCo.
 
-[Archived sweep values](docs/thesis_numerical_results.txt) ? [All three policies](docs/POLICY_REFERENCE.md) · [Plots, data, and videos](docs/GALLERY.md)
+[Archived sweep values](docs/thesis_numerical_results.txt) · [All three policies](docs/POLICY_REFERENCE.md) · [Plots, data, and videos](docs/GALLERY.md)
 
 ## Backflip in simulation
 
 **[Watch the Go1 backflip · 6.5 seconds](docs/results/go1_backflip_simulation.mp4)**
 
-[![Five stages of the Isaac Lab backflip study](docs/results/backflip_stages.jpg)](docs/results/go1_backflip_simulation.mp4)
+[![Go1 completing a backflip in Isaac Gym](docs/images/go1_backflip_loop.gif)](docs/results/go1_backflip_simulation.mp4)
+
+### Five stages in Isaac Lab
+
+![Stand, sit, jump, rotate in the air, and land](docs/results/backflip_stages.jpg)
 
 [Read the Isaac Lab and MuJoCo findings](docs/BACKFLIP.md)
 
@@ -60,7 +67,7 @@ python mujoco_sim2sim/deploy_sim_test.py
 | Policy weights | `exported_policies/go1_deploy_proven/policy_weights.npz` |
 | MuJoCo output | At a 0.50 m/s command, Policy A achieved 0.465 m/s in the [archived sweep](docs/thesis_numerical_results.txt). |
 
-[Isaac Lab setup](isaaclab/README.md) ? [Training configs](isaaclab/run_configs) · [Deployment guide](docs/WORKFLOW_REPORT.md) · [Exported policies](exported_policies)
+[Isaac Lab setup](isaaclab/README.md) · [Training configs](isaaclab/run_configs) · [Deployment guide](docs/WORKFLOW_REPORT.md) · [Exported policies](exported_policies)
 
 ## Cite this project
 
@@ -69,3 +76,7 @@ Rubbani, Muhammad Mubeen. (2026). Unitree Go1 locomotion and simulation transfer
 ```
 
 The bundled Go1 model uses the [BSD-3-Clause license](mujoco_sim2sim/mujoco_menagerie/unitree_go1/LICENSE). The internship code license is pending.
+
+[isaac-lab-loop]: docs/images/walking_isaac_lab.gif
+[mujoco-loop]: docs/images/walking_mujoco.gif
+[hardware-loop]: docs/images/walking_real_go1.gif
